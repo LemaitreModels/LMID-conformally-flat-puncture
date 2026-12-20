@@ -8,6 +8,7 @@
   nofootinbib,
   superscriptaddress,
   floatfix,
+  longbibliography,
 ]{revtex4-2}
 
 \usepackage{graphicx}
@@ -90,7 +91,7 @@ Gravitational-wave astronomy relies on waveform models calibrated against numeri
 Interpolation only supplies the initial guess for the underlying elliptic solver.
 A few Newton iterations then refine each interpolated solution until its discrete constraint residual satisfies $\|R\|^{(u)}_\infty\le10^{-11}$, so that every returned initial-data set is certified to that tolerance.
 Our JAX implementation provides analytic derivatives of the initial data with respect to the physical parameters, enabling gradient-based parameter targeting, optimization, and sensitivity analysis.
-We construct four-dimensional aligned-spin and eight-dimensional general-spin models for quasi-circular, conformally flat Bowen--York punctures, validate their initial data against Two\-Punctures, and apply them to targeting the physical ADM mass and angular momentum and to effective-potential eccentricity reduction.
+We construct four-dimensional aligned-spin and eight-dimensional general-spin models for quasi-circular, conformally flat Bowen--York punctures, validate their initial data against Two\-Punctures, and apply them to targeting the physical Arnowitt--Deser--Misner (ADM) mass and angular momentum and to effective-potential eccentricity reduction.
 The compressed eight-dimensional model occupies $295$~MiB, and gradient-based targeting reaches each target in at most three certified solves, against up to fourteen for a black-box loop.
 \end{abstract}
 
@@ -173,7 +174,7 @@ formulation~\cite{York1999}.
 \subsection{Constraint and puncture decomposition}
 \label{sec:problem:decomp}
 
-We work in the 3+1 (ADM) form of the spacetime metric, with line element,
+We work in the 3+1 (Arnowitt--Deser--Misner, ADM) form of the spacetime metric, with line element,
 \begin{equation}
   ds^2 \ = \ -\alpha^2\,dt^2 \ + \ \gamma_{ij}\,\big(dx^i+\beta^i dt\big)\big(dx^j+\beta^j dt\big),
   \label{eq:adm_metric}
@@ -949,7 +950,7 @@ This is the unit used in every cost statement and figure below, and the Newton s
 \refereetext{A certified solve is itself negligible in cost compared with the evolution it initializes, so these counts measure how many iterations a workflow needs, not the total cost of a simulation.}
 
 Both applications read physical observables off that certified field. The
-Arnowitt--Deser--Misner (ADM) mass is the monopole of the solved conformal factor,
+ADM mass is the monopole of the solved conformal factor,
 $\Madm=(m_A+m_B)-2b\,\langle\partial_A u\rangle_{A=1}$ on the $m=0$ mode at the
 compactified outer edge~\cite{BaumgarteShapiro2010}.
 The angular momentum $J$ is the Bowen--York surface integral, which for the nonspinning configurations targeted here reduces to the
@@ -1115,7 +1116,7 @@ This research was supported by the Research Foundation -- Flanders (FWO; Grant N
 % ===========================================================================
 \section*{Data and code availability}
 % ===========================================================================
-The source code (version~1.0.0) and the models are archived at \href{https://doi.org/10.5281/zenodo.24236386}{doi:10.5281/zenodo.24236386} and \href{https://doi.org/10.5281/zenodo.24219765}{doi:10.5281/zenodo.24219765}, respectively.
+The source code (version~1.0.0) and the models are archived at Refs.~\cite{LMIDCodeZenodo,LMIDModelsZenodo}, respectively.
 
 
 \appendix
@@ -1133,7 +1134,7 @@ term,
   \Ahat_{ij}\Ahat^{ij} \ = \ \Ahat_A\!:\!\Ahat_A \;+\; 2\,\Ahat_A\!:\!\Ahat_B \; + \; \Ahat_B\!:\!\Ahat_B .
   \label{eq:A2_full}
 \end{equation}
-where $\mathsf{A}\!:\!\mathsf{B}\equiv A_{ij}B^{ij}$, with indices lowered by $f_{ij}$ ($\delta_{ij}$ in Cartesian coordinates).
+where $\Ahat_X\!:\!\Ahat_Y\equiv\Ahat_{X,ij}\Ahat_Y^{ij}$, with indices lowered by $f_{ij}$ ($\delta_{ij}$ in Cartesian coordinates).
 Each self-contraction is
 \begin{equation}
 \begin{aligned}
@@ -1550,7 +1551,8 @@ At every resolution of the ladder, replacing our conformal factor by the TwoPunc
 The conformal factors themselves agree to $1.6\times10^{-13}$ relative.
 
 
-\bibliographystyle{apsrev4-2}
+% No \bibliographystyle: REVTeX then picks apsrev4-2 itself and writes the
+% control entry, without which longbibliography prints no article titles.
 \bibliography{references}
 
 \end{document}
